@@ -22,36 +22,49 @@ interface Appointment {
 
 export default function Home() {
   const [appointments, setAppointments] = useState<Appointment[]>([]);
+  const [services, setServices] = useState<Service[]>([]);
   const [clientName, setClientName] = useState('');
   const [clientPhone, setClientPhone] = useState('');
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
-  const [serviceId, setServiceId] = useState('1');
+  const [serviceId, setServiceId] = useState('');
   const [loading, setLoading] = useState(false);
 
   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 
   const fetchAppointments = useCallback(async () => {
-  try {
-    const response = await fetch(`${apiUrl}/api/appointments`);
-    if (response.ok) {
-      const data = await response.json();
-      setAppointments(data);
+    try {
+      const response = await fetch(`${apiUrl}/api/appointments`);
+      if (response.ok) {
+        const data = await response.json();
+        setAppointments(data);
+      }
+    } catch (error) {
+      console.error('Erro ao buscar agendamentos:', error);
     }
-  } catch (error) {
-    console.error('Erro ao buscar agendamentos:', error);
-  }
-}, [apiUrl]);
+  }, [apiUrl]);
 
-useEffect(() => {
+  useEffect(() => {
+    // Busca os agendamentos
     fetch(`${apiUrl}/api/appointments`)
       .then((res) => (res.ok ? res.json() : []))
       .then((data) => setAppointments(data))
       .catch((error) => console.error('Erro ao buscar agendamentos:', error));
+
+    // Busca os serviços cadastrados para preencher o menu
+    fetch(`${apiUrl}/api/services`)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => setServices(data))
+      .catch((error) => console.error('Erro ao buscar serviços:', error));
   }, [apiUrl]);
-  
+
   const handleBook = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!serviceId) {
+      alert('Por favor, selecione um serviço.');
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -72,10 +85,11 @@ useEffect(() => {
         setClientPhone('');
         setDate('');
         setTime('');
+        setServiceId('');
         fetchAppointments();
         alert('Agendamento realizado com sucesso!');
       } else {
-        alert('Erro ao salvar agendamento. Verifique os dados ou o CORS da API.');
+        alert('Erro ao salvar agendamento.');
       }
     } catch (error) {
       console.error('Erro na requisição:', error);
@@ -123,18 +137,22 @@ useEffect(() => {
             </div>
           </div>
 
+          {/* Menu de Seleção de Serviços */}
           <div>
-            <label className="block text-sm font-medium mb-1">ID do Serviço</label>
-            <input
-              type="number"
-              min="1"
+            <label className="block text-sm font-medium mb-1">Serviço Desejado</label>
+            <select
               required
               value={serviceId}
               onChange={(e) => setServiceId(e.target.value)}
-              className="w-full p-2.5 border border-zinc-300 rounded-lg focus:outline-none focus:border-pink-500"
-              placeholder="Ex: 1"
-            />
-            <span className="text-xs text-zinc-400">Informe o código numérico do serviço cadastrado no banco</span>
+              className="w-full p-2.5 border border-zinc-300 rounded-lg bg-white focus:outline-none focus:border-pink-500"
+            >
+              <option value="">Selecione o serviço...</option>
+              {services.map((srv) => (
+                <option key={srv.id} value={srv.id}>
+                  {srv.name} — R$ {Number(srv.price).toFixed(2)} ({srv.duration} min)
+                </option>
+              ))}
+            </select>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
