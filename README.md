@@ -11,8 +11,8 @@ Interface web pública desenvolvida com **Next.js**, **React**, **TypeScript** e
 Este projeto faz parte de uma arquitetura completa (Full-Stack & Mobile) integrada a um único banco de dados **PostgreSQL (Neon)** na nuvem:
 
 * 🖥️ **Front-end Web (Este repositório):** Portal público do cliente em Next.js + React.
-* ⚙️ **Back-end (API RESTful):** [://github.com](https://://github.com) — Servidor Node.js, Express e Prisma ORM com regras de negócio e bloqueio de conflitos de horário.
-* 📱 **Aplicativo Mobile:** [://github.com-mobile](https://://github.com-mobile) — Painel do profissional em React Native (Expo) para gestão diária, conclusão e exclusão de atendimentos.
+* ⚙️ **Back-end (API RESTful): — Servidor Node.js, Express e Prisma ORM com regras de negócio e bloqueio de conflitos de horário.
+* 📱 **Aplicativo Mobile: — Painel do profissional em React Native (Expo) para gestão diária, conclusão e exclusão de atendimentos.
 
 ---
 
