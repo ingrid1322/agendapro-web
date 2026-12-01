@@ -59,12 +59,12 @@ NEXT_PUBLIC_API_URL=https://vercel.app
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000) no navegador para visualizar a aplicação.
+Abra https://agendapro-web-six.vercel.app no navegador para visualizar a aplicação.
 
 ---
 
 ## 👩‍💻 Desenvolvido por
 
 **Ingrid Ferdinando**  
-* GitHub: [@ingrid1322](https://github.com)
-* LinkedIn: [://linkedin.com](https://://linkedin.com)
+* GitHub: https://github.com/ingrid1322
+* LinkedIn: https://www.linkedin.com/in/ingrid-ferdinando-7129853b6/
